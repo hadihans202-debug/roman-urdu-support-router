@@ -1,0 +1,52 @@
+{"intent":"billing_refund","message":"meray debit card sy double debit hua"}
+{"intent":"billing_refund","message":"ab tak return ki raqam nahi mili"}
+{"intent":"billing_refund","message":"did my bank transfer cover the invoice"}
+{"intent":"billing_refund","message":"paysy cut ho gye lekin receipt nahi di"}
+{"intent":"billing_refund","message":"invoice mein amount checkout sy zyada tha"}
+{"intent":"billing_refund","message":"meray refund ki paison wali request kab complete hogi"}
+{"intent":"billing_refund","message":"payment ki confirmation nahi mili aur bank ka balance kam hua"}
+{"intent":"billing_refund","message":"why is the service charge listed twice on the bill"}
+{"intent":"account_access","message":"mera paswrd reset wala page nhi khulta"}
+{"intent":"account_access","message":"ot pee wala code mobile per nahi milta"}
+{"intent":"account_access","message":"meri login id q lock hui hai"}
+{"intent":"account_access","message":"no recovery email showed up after requesting a reset"}
+{"intent":"account_access","message":"app baar baar sign in mangti hai aur aage nahi barhti"}
+{"intent":"account_access","message":"second factor code is rejected even though it is fresh"}
+{"intent":"account_access","message":"forgot the credentials for this profile"}
+{"intent":"account_access","message":"number purana hai us pe verification jati hai"}
+{"intent":"delivery_status","message":"courier tracking link khali khul raha hai"}
+{"intent":"delivery_status","message":"shipment abhi tak kidhar phansa hai"}
+{"intent":"delivery_status","message":"company ke hisaab se deliever hua par mujhe kuch nahi mila"}
+{"intent":"delivery_status","message":"parcel ko dispatch huay kitna time hua"}
+{"intent":"delivery_status","message":"order ka package abhi ghar tak nahi pahuncha"}
+{"intent":"delivery_status","message":"can I get an estimate for my late parcel"}
+{"intent":"delivery_status","message":"driver ne consignment doosri gali mein de di"}
+{"intent":"delivery_status","message":"tracking information has not changed for forty eight hours"}
+{"intent":"cancellation","message":"automatic renewal mat hone dena mera plan off karna hai"}
+{"intent":"cancellation","message":"jo booking hui usko mansookh kr dein"}
+{"intent":"cancellation","message":"do order lag gaye dusra wala rukwa do"}
+{"intent":"cancellation","message":"I need my membership stopped at the end of the month"}
+{"intent":"cancellation","message":"mera order ship hone se pehle cancel krdo"}
+{"intent":"cancellation","message":"dont renew the subscription in january"}
+{"intent":"cancellation","message":"premium package se unsubscribe hona hai"}
+{"intent":"cancellation","message":"platform ki subscription mujhe ab nahi rakhni"}
+{"intent":"human_handoff","message":"bot sy kafi baat ho gai kisi real bande ko bulain"}
+{"intent":"human_handoff","message":"live representative se direct rabta chahiye"}
+{"intent":"human_handoff","message":"apna senior yahan chat mein le ayen"}
+{"intent":"human_handoff","message":"can you have a support manager return my call"}
+{"intent":"human_handoff","message":"yeh matter kisi supervisor ko forward karo"}
+{"intent":"human_handoff","message":"automated assistant ke bajaye human operator chahiye"}
+{"intent":"human_handoff","message":"I would rather speak to a person on the phone"}
+{"intent":"human_handoff","message":"meri chat kis agent ko transfer ho sakti hai"}
+{"intent":"review","message":"Mujhe laptop ke models compare karne hain"}
+{"intent":"review","message":"what are the branch opening hours on friday"}
+{"intent":"review","message":"dark mode setting kidhar hai"}
+{"intent":"review","message":"can you translate this sentence into arabic"}
+{"intent":"review","message":"salam bhai"}
+{"intent":"review","message":"thanks got it"}
+{"intent":"review","message":"use my new mailing contact for newsletters"}
+{"intent":"review","message":"mujhe parcel nahi mila aur naya login password bhi chahiye"}
+{"intent":"review","message":"membership cancel karo aur pichle mahine ka refund bhi do"}
+{"intent":"review","message":"what is the weather in rawalpindi"}
+{"intent":"review","message":"employee training manual ka link bhejein"}
+{"intent":"review","message":"پاس ورڈ ری سیٹ کرنا ہے"}

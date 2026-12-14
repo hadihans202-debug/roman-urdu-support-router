@@ -1,0 +1,33 @@
+{"intent":"billing_refund","message":"paisa do bar kat gya aur invoice aik hai"}
+{"intent":"billing_refund","message":"refund wallet me wapis kab ayega"}
+{"intent":"billing_refund","message":"can you explain the extra charge on my receipt"}
+{"intent":"billing_refund","message":"bank se amount nikla magar payment status unpaid hai"}
+{"intent":"billing_refund","message":"mere bill me ghalat fee lagi hai"}
+{"intent":"account_access","message":"log in nhi hota aur reset email bhi nahi ai"}
+{"intent":"account_access","message":"my account was locked after password attempts"}
+{"intent":"account_access","message":"number replace hua verification code kahan jayega"}
+{"intent":"account_access","message":"password change karta hoon reset token invalid hai"}
+{"intent":"account_access","message":"otp nhe mil raha sign in pe"}
+{"intent":"delivery_status","message":"mera parcel kidhar hai tracking bhi blank hai"}
+{"intent":"delivery_status","message":"courier says delivered but I received nothing"}
+{"intent":"delivery_status","message":"order ka dispatch date bata dein"}
+{"intent":"delivery_status","message":"package late aa raha hai expected delivery kab hogi"}
+{"intent":"delivery_status","message":"parcel abhi tk nahin pahuncha"}
+{"intent":"cancellation","message":"membership stop chahiye agli dafa renew mat karna"}
+{"intent":"cancellation","message":"I need to cancel tomorrow's reservation"}
+{"intent":"cancellation","message":"checkout par jo order hua woh rukwa do"}
+{"intent":"cancellation","message":"unsubscribe karna hai monthly package se"}
+{"intent":"cancellation","message":"auto renewal ka option off kardo"}
+{"intent":"human_handoff","message":"robot se nahi supervisor se rabta karwain"}
+{"intent":"human_handoff","message":"could you put me through to a human please"}
+{"intent":"human_handoff","message":"real agent se baat karwao abhi"}
+{"intent":"human_handoff","message":"manager ki call back chahiye"}
+{"intent":"human_handoff","message":"chat kisi operator ko forward kardo"}
+{"intent":"review","message":"kya aaj lahore mein barish hogi"}
+{"intent":"review","message":"apka office sunday ko khula hota hai"}
+{"intent":"review","message":"i need to change the color of this product"}
+{"intent":"review","message":"please tell me the price of the red jacket"}
+{"intent":"review","message":"thank you for your help"}
+{"intent":"review","message":"payment ka kya"}
+{"intent":"review","message":"parcel late hai aur OTP bhi nahin aa raha"}
+{"intent":"review","message":"mujhe email change aur membership band dono karni hain"}

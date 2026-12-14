@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:;">
+  <title>Roman Urdu Support Router</title>
+  <style>/* STYLE */</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to router</a>
+  <header class="topbar"><div class="shell topbar-content">
+    <span class="brand"><span class="brand-icon" aria-hidden="true">RU</span> Roman Urdu Support Router</span>
+    <span class="device"><span aria-hidden="true"></span> Offline</span>
+  </div></header>
+  <main id="main" class="shell">
+    <header class="intro">
+      <h1>Route support messages</h1>
+      <p>Send Roman Urdu and English messages to the right queue. Unclear or mixed requests go to manual review.</p>
+    </header>
+    <nav class="switcher" aria-label="Router tools">
+      <button data-view="single" type="button" aria-pressed="true">Single message</button>
+      <button data-view="batch" type="button" aria-pressed="false">Batch CSV</button>
+      <button data-view="model" type="button" aria-pressed="false">Model evidence</button>
+    </nav>
+    <section id="single" class="view">
+      <div class="workspace">
+        <div class="card composer">
+          <form id="single-form">
+            <label for="message">Customer message</label>
+            <textarea id="message" rows="5" maxlength="1500" dir="auto" required>meray debit card sy double debit hua aur mujhe refund chahiye</textarea>
+            <div class="form-actions">
+              <button type="submit" class="primary">Route message</button>
+              <span class="muted small" id="message-count"></span>
+            </div>
+          </form>
+          <div id="single-error" class="error" role="alert" hidden></div>
+          <div class="examples">
+            <h2>Try a message</h2>
+            <div id="examples" class="chips"></div>
+          </div>
+        </div>
+        <section class="card result" id="decision" aria-labelledby="decision-title">
+          <div class="decision-header">
+            <p>Decision</p>
+            <span class="decision-status" id="result-status"></span>
+          </div>
+          <div class="decision-body" role="status" aria-live="polite" aria-atomic="true">
+            <h2 id="decision-title"></h2>
+            <p id="decision-note"></p>
+          </div>
+          <div class="signal-area">
+            <div><h3>Matching words</h3><p class="muted small">Text contributing to the leading match</p></div>
+            <div id="signals" class="chips"></div>
+          </div>
+          <div class="score-area">
+            <h3>Queue match scores</h3>
+            <div id="scores"></div>
+            <p class="legend muted small">Scores measure similarity. They are not probabilities.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section id="batch" class="view card section-card" hidden aria-labelledby="batch-title">
+      <div class="section-head">
+        <div><h2 id="batch-title">Route a CSV</h2><p class="muted">Use a <code>message</code> column and an optional <code>id</code> column. Up to 500 messages.</p></div>
+        <button id="download-sample" class="secondary" type="button">Get example CSV</button>
+      </div>
+      <form id="batch-form">
+        <div class="batch-control">
+          <label for="csv-file">Choose CSV file</label>
+          <input type="file" id="csv-file" accept=".csv,text/csv,text/plain">
+        </div>
+        <details class="paste"><summary>Paste CSV instead</summary>
+          <label for="batch-input">CSV content</label>
+          <textarea id="batch-input" rows="6" placeholder="id,message"></textarea>
+        </details>
+        <div class="form-actions">
+          <button type="submit" class="primary">Route batch</button>
+          <button type="button" id="use-sample" class="secondary">Use demo messages</button>
+        </div>
+      </form>
+      <div class="error" id="batch-error" role="alert" hidden></div>
+      <div id="batch-results" hidden>
+        <div class="section-head batches">
+          <p id="batch-count" role="status"></p>
+          <button id="download-results" class="secondary" type="button">Download routed CSV</button>
+        </div>
+        <div class="table-wrap" tabindex="0" aria-label="Batch routing results">
+          <table><thead><tr><th scope="col">ID</th><th scope="col">Message</th><th scope="col">Route</th><th scope="col">Match</th></tr></thead><tbody id="batch-rows"></tbody></table>
+        </div>
+      </div>
+    </section>
+    <section id="model" class="view card section-card" hidden aria-labelledby="metrics-title">
+      <div class="section-head"><div><h2 id="metrics-title">Model evidence</h2>
+        <p class="muted">Measured on a separate, handwritten synthetic set. These are not production results.</p></div></div>
+      <div id="stats" class="stats"></div>
+      <h3>Held-out outcomes</h3>
+      <div class="table-wrap" tabindex="0" aria-label="Held-out confusion matrix">
+        <table id="matrix"></table>
+      </div>
+      <h3>Review rules</h3>
+      <ul id="rules" class="rules"></ul>
+      <p class="muted small">The embedded model compares weighted word and character patterns. Human handoff is a positive route to live support. Manual review is a decision to abstain.</p>
+    </section>
+    <footer>Inputs stay in this browser session. This page makes no network requests.</footer>
+  </main>
+  <script>/* BUNDLE */</script>
+</body>
+</html>

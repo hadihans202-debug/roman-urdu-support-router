@@ -1,0 +1,120 @@
+{"intent":"billing_refund","message":"meray card se do dafa paisay kat gaye"}
+{"intent":"billing_refund","message":"payment fail hui magar raqam deduct ho gayi"}
+{"intent":"billing_refund","message":"refund abhi tak bank mein nahi aya"}
+{"intent":"billing_refund","message":"invoice mein tax galat lagaya hai"}
+{"intent":"billing_refund","message":"wallet ka balance payment ke baad kam ho gaya"}
+{"intent":"billing_refund","message":"mujhe paid invoice chahiye"}
+{"intent":"billing_refund","message":"mere account se extra charges kaat liye"}
+{"intent":"billing_refund","message":"refund kab tak wapas milega"}
+{"intent":"billing_refund","message":"card par duplicate billing show ho rahi hai"}
+{"intent":"billing_refund","message":"amount kata hai lekin payment confirm nahi hui"}
+{"intent":"billing_refund","message":"easypaisa se paise nikal gaye order paid nahi hua"}
+{"intent":"billing_refund","message":"credit card ki receipt email kardo"}
+{"intent":"billing_refund","message":"billing address invoice pe wrong hai"}
+{"intent":"billing_refund","message":"refund request par koi update nahi"}
+{"intent":"billing_refund","message":"galat amount ka bill bana diya"}
+{"intent":"billing_refund","message":"meri payment pending hai transaction dekhain"}
+{"intent":"billing_refund","message":"paisay return kar dain merchant ne charge liya"}
+{"intent":"billing_refund","message":"do martaba paisa kat gaya aik hi invoice pe"}
+{"intent":"billing_refund","message":"I was charged twice for the same purchase"}
+{"intent":"billing_refund","message":"payment went through but I did not get a receipt"}
+{"intent":"billing_refund","message":"how can I get my refund back to the card"}
+{"intent":"billing_refund","message":"my invoice has an unexpected service fee"}
+{"intent":"billing_refund","message":"return my money to the original payment method"}
+{"intent":"billing_refund","message":"billing total is different from the checkout price"}
+{"intent":"account_access","message":"login nahi ho raha password bhool gaya"}
+{"intent":"account_access","message":"otp phone pe nahi aa raha"}
+{"intent":"account_access","message":"mera account lock ho gaya hai"}
+{"intent":"account_access","message":"password reset ka link expire ho gaya"}
+{"intent":"account_access","message":"email change ki ab sign in nahi hota"}
+{"intent":"account_access","message":"verification code galat bata raha"}
+{"intent":"account_access","message":"purana number band hai account kholna hai"}
+{"intent":"account_access","message":"account ka password yaad nahi"}
+{"intent":"account_access","message":"login par access denied aata hai"}
+{"intent":"account_access","message":"otp dobara bhej do mujhe"}
+{"intent":"account_access","message":"mere account ko unlock kar do"}
+{"intent":"account_access","message":"password ke baghair sign in kaise karun"}
+{"intent":"account_access","message":"reset email spam mein bhi nahi mili"}
+{"intent":"account_access","message":"app mein sign in karte hi error aata hai"}
+{"intent":"account_access","message":"verification code receive nahi ho raha"}
+{"intent":"account_access","message":"account recovery ke liye help chahiye"}
+{"intent":"account_access","message":"meri id disable hai login screen par"}
+{"intent":"account_access","message":"sign in karta hoon phir login pe wapas bhejta hai"}
+{"intent":"account_access","message":"I cannot sign in with the correct password"}
+{"intent":"account_access","message":"the password reset email never arrived"}
+{"intent":"account_access","message":"unlock my customer account"}
+{"intent":"account_access","message":"two factor authentication code does not work"}
+{"intent":"account_access","message":"I forgot which email I used to log in"}
+{"intent":"account_access","message":"my account is suspended and I need access"}
+{"intent":"delivery_status","message":"parcel abhi tak nahi mila"}
+{"intent":"delivery_status","message":"order kahan tak pohncha hai"}
+{"intent":"delivery_status","message":"tracking id kaam nahi kar rahi"}
+{"intent":"delivery_status","message":"courier ne parcel deliver nahi kiya"}
+{"intent":"delivery_status","message":"delivery ki tareekh bata do"}
+{"intent":"delivery_status","message":"package dispatch kab hoga"}
+{"intent":"delivery_status","message":"mera parcel raste mein hai ya nahi"}
+{"intent":"delivery_status","message":"tracking status do din se same hai"}
+{"intent":"delivery_status","message":"delivery wala ghar nahi aya"}
+{"intent":"delivery_status","message":"shipment delivered likha hai par parcel nahi mila"}
+{"intent":"delivery_status","message":"courier se consignment ka number chahiye"}
+{"intent":"delivery_status","message":"order kal ana tha abhi tak nahi pohncha"}
+{"intent":"delivery_status","message":"mera package kis courier ke pas hai"}
+{"intent":"delivery_status","message":"dispatch confirmation mil gayi tracking kahan hai"}
+{"intent":"delivery_status","message":"parcel wrong address par deliver hua"}
+{"intent":"delivery_status","message":"order shipping mein delay kyun hai"}
+{"intent":"delivery_status","message":"delivery address update karna hai courier ke liye"}
+{"intent":"delivery_status","message":"parcel kis din ghar aa jayega"}
+{"intent":"delivery_status","message":"where is the package I ordered"}
+{"intent":"delivery_status","message":"shipment is late and tracking has stopped"}
+{"intent":"delivery_status","message":"courier marked my package as delivered"}
+{"intent":"delivery_status","message":"send me the parcel tracking number"}
+{"intent":"delivery_status","message":"when will my order arrive"}
+{"intent":"delivery_status","message":"delivery took my parcel to the wrong house"}
+{"intent":"cancellation","message":"mera order cancel kar do"}
+{"intent":"cancellation","message":"subscription aglay mahine renew na karo"}
+{"intent":"cancellation","message":"service band karna chahta hoon"}
+{"intent":"cancellation","message":"ghalti se cart checkout kiya puri purchase cancel karo"}
+{"intent":"cancellation","message":"auto renewal disable kar dein"}
+{"intent":"cancellation","message":"mera paid plan terminate kar do"}
+{"intent":"cancellation","message":"subscription khatam karni hai"}
+{"intent":"cancellation","message":"galat order lag gaya ab cancel karna hai"}
+{"intent":"cancellation","message":"order confirm hone se pehle rok do"}
+{"intent":"cancellation","message":"next month ki membership nahi chahiye"}
+{"intent":"cancellation","message":"monthly plan band kaise hoga"}
+{"intent":"cancellation","message":"meri booking mansookh kar dein"}
+{"intent":"cancellation","message":"dobara order place ho gaya extra wala cancel kar do"}
+{"intent":"cancellation","message":"renewal rok do mujhe plan nahi rakhna"}
+{"intent":"cancellation","message":"account ki premium service unsubscribe karwa do"}
+{"intent":"cancellation","message":"order cancel karna hai dispatch se pehle"}
+{"intent":"cancellation","message":"subscription ke automatic renewal ko off karna hai"}
+{"intent":"cancellation","message":"membership ab use nahi karni band karain"}
+{"intent":"cancellation","message":"please cancel the order before dispatch"}
+{"intent":"cancellation","message":"turn off automatic renewal"}
+{"intent":"cancellation","message":"unsubscribe me from the membership"}
+{"intent":"cancellation","message":"I want to end my subscription"}
+{"intent":"cancellation","message":"cancel the booking I made this morning"}
+{"intent":"cancellation","message":"do not renew my current plan"}
+{"intent":"human_handoff","message":"mujhe kisi insaan se baat karni hai"}
+{"intent":"human_handoff","message":"bot nahi real person chahiye"}
+{"intent":"human_handoff","message":"mujhe supervisor se connect karo"}
+{"intent":"human_handoff","message":"koi agent call kar sakta hai"}
+{"intent":"human_handoff","message":"support manager se baat karwa do"}
+{"intent":"human_handoff","message":"operator ko transfer karo please"}
+{"intent":"human_handoff","message":"aap ki team ka banda jawab de sakta hai"}
+{"intent":"human_handoff","message":"customer care representative se baat karni hai"}
+{"intent":"human_handoff","message":"chat ko human agent ko transfer karo"}
+{"intent":"human_handoff","message":"mujhe apne senior se mila do"}
+{"intent":"human_handoff","message":"agent chahiye automated reply nahi"}
+{"intent":"human_handoff","message":"kisi specialist ko involve karo"}
+{"intent":"human_handoff","message":"complaint supervisor ko escalate kar do"}
+{"intent":"human_handoff","message":"koi insaan phone kare mujhe"}
+{"intent":"human_handoff","message":"agent ke saath live chat open kardo"}
+{"intent":"human_handoff","message":"manager se seedhi baat karna chahta hoon"}
+{"intent":"human_handoff","message":"human support se contact karna hai"}
+{"intent":"human_handoff","message":"sare bot jawab band karo real banda chahiye"}
+{"intent":"human_handoff","message":"let me talk to a human operator"}
+{"intent":"human_handoff","message":"can a supervisor call me back"}
+{"intent":"human_handoff","message":"transfer this conversation to an agent"}
+{"intent":"human_handoff","message":"I want to speak with the duty manager"}
+{"intent":"human_handoff","message":"a real support representative please"}
+{"intent":"human_handoff","message":"please escalate this conversation to your team"}

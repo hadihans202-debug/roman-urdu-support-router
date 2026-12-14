@@ -1,0 +1,137 @@
+{
+  "provenance": "Handwritten synthetic customer-support messages",
+  "trainingRows": 120,
+  "development": {
+    "rows": 33,
+    "routed": 18,
+    "correct": 18,
+    "wrongRoutes": 0,
+    "manual": 8,
+    "expectedManual": 8,
+    "correctAll": 26,
+    "matrix": {
+      "billing_refund": {
+        "billing_refund": 3,
+        "account_access": 0,
+        "delivery_status": 0,
+        "cancellation": 0,
+        "human_handoff": 0,
+        "review": 2
+      },
+      "account_access": {
+        "billing_refund": 0,
+        "account_access": 4,
+        "delivery_status": 0,
+        "cancellation": 0,
+        "human_handoff": 0,
+        "review": 1
+      },
+      "delivery_status": {
+        "billing_refund": 0,
+        "account_access": 0,
+        "delivery_status": 4,
+        "cancellation": 0,
+        "human_handoff": 0,
+        "review": 1
+      },
+      "cancellation": {
+        "billing_refund": 0,
+        "account_access": 0,
+        "delivery_status": 0,
+        "cancellation": 3,
+        "human_handoff": 0,
+        "review": 2
+      },
+      "human_handoff": {
+        "billing_refund": 0,
+        "account_access": 0,
+        "delivery_status": 0,
+        "cancellation": 0,
+        "human_handoff": 4,
+        "review": 1
+      },
+      "review": {
+        "billing_refund": 0,
+        "account_access": 0,
+        "delivery_status": 0,
+        "cancellation": 0,
+        "human_handoff": 0,
+        "review": 8
+      }
+    },
+    "classifiedAccuracy": 1,
+    "routingCoverage": 0.5454545454545454,
+    "macroF1": 0.8103864734299515
+  },
+  "holdout": {
+    "rows": 52,
+    "routed": 29,
+    "correct": 28,
+    "wrongRoutes": 1,
+    "manual": 11,
+    "expectedManual": 12,
+    "correctAll": 39,
+    "matrix": {
+      "billing_refund": {
+        "billing_refund": 6,
+        "account_access": 0,
+        "delivery_status": 0,
+        "cancellation": 0,
+        "human_handoff": 0,
+        "review": 2
+      },
+      "account_access": {
+        "billing_refund": 0,
+        "account_access": 4,
+        "delivery_status": 0,
+        "cancellation": 0,
+        "human_handoff": 0,
+        "review": 4
+      },
+      "delivery_status": {
+        "billing_refund": 0,
+        "account_access": 0,
+        "delivery_status": 6,
+        "cancellation": 0,
+        "human_handoff": 0,
+        "review": 2
+      },
+      "cancellation": {
+        "billing_refund": 0,
+        "account_access": 0,
+        "delivery_status": 0,
+        "cancellation": 5,
+        "human_handoff": 0,
+        "review": 3
+      },
+      "human_handoff": {
+        "billing_refund": 0,
+        "account_access": 0,
+        "delivery_status": 0,
+        "cancellation": 0,
+        "human_handoff": 7,
+        "review": 1
+      },
+      "review": {
+        "billing_refund": 0,
+        "account_access": 0,
+        "delivery_status": 0,
+        "cancellation": 1,
+        "human_handoff": 0,
+        "review": 11
+      }
+    },
+    "classifiedAccuracy": 0.9655172413793104,
+    "routingCoverage": 0.5576923076923077,
+    "macroF1": 0.7761904761904761
+  },
+  "reviewPolicy": {
+    "similarity": 0.2,
+    "margin": 0.1,
+    "costs": {
+      "wrongRoute": 4,
+      "manualReviewForKnownIntent": 1
+    },
+    "developmentCost": 7
+  }
+}
