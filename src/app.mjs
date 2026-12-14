@@ -1,4 +1,4 @@
-const { model, measurement } = embedded;
+const { model, modelId, measurement } = embedded;
 const byId = (id) => document.getElementById(id);
 const textNode = (tag, value, className) => {
   const element = document.createElement(tag);
@@ -29,7 +29,15 @@ const sampleCsv = 'id,message\r\n' + quick.map(([, message], index) => 'RU-' + (
 const messageInput = byId('message');
 const batchInput = byId('batch-input');
 const file = byId('csv-file');
+const workspaceFile = byId('workspace-file');
+const filter = byId('review-filter');
+const search = byId('queue-search');
+const finalRoute = byId('final-route');
+const reviewNote = byId('review-note');
 let results = [];
+let activeReviewKey = null;
+let unsavedReviews = false;
+let loadSequence = 0;
 
 function setView(view) {
   for (const pane of document.querySelectorAll('.view')) pane.hidden = pane.id !== view;
@@ -68,8 +76,8 @@ function routeSingle() {
   }
 }
 
-function download(name, value) {
-  const url = URL.createObjectURL(new Blob([value], { type: 'text/csv;charset=utf-8' }));
+function download(name, value, type = 'text/csv') {
+  const url = URL.createObjectURL(new Blob([value], { type: type + ';charset=utf-8' }));
   const link = document.createElement('a');
   link.download = name;
   link.href = url;
@@ -79,27 +87,121 @@ function download(name, value) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-async function routeBatch(event) {
+function activeReview() {
+  return results.find((row) => row.key === activeReviewKey);
+}
+
+function drawQueue() {
+  const summary = queueSummary(results);
+  const visible = filterReviewQueue(results, filter.value, search.value);
+  byId('batch-stats').replaceChildren(...[
+    [summary.total, 'Messages'], [summary.modelAbstained, 'Model abstentions'],
+    [summary.reviewed, 'Human-reviewed'], [summary.corrected, 'Queue changes'],
+  ].map(([value, label]) => {
+    const stat = textNode('div', '', 'stat');
+    stat.append(textNode('strong', String(value)), textNode('span', label));
+    return stat;
+  }));
+  byId('batch-count').textContent = visible.length + ' of ' + summary.total + ' shown · ' + summary.pending + ' pending · ' + summary.finalizedToReview + ' confirmed for manual triage';
+  byId('download-labels').disabled = !summary.reviewed;
+  const tableRows = visible.map((row) => {
+    const tr = document.createElement('tr');
+    const info = textNode('td', '', 'queue-info');
+    const button = textNode('button', '', 'queue-link');
+    button.type = 'button';
+    if (row.key === activeReviewKey) button.setAttribute('aria-current', 'true');
+    button.append(textNode('span', row.id, 'queue-id'), textNode('span', row.message, 'queue-message'));
+    button.addEventListener('click', () => selectReview(row.key, true));
+    info.append(button);
+    const original = textNode('td', routes[row.result.intent].queue, row.result.intent === 'review' ? 'route-review' : '');
+    const finalized = textNode('td', '', 'queue-final');
+    const status = reviewStatus(row);
+    if (row.review) finalized.append(textNode('span', routes[row.review.finalRoute].queue));
+    finalized.append(textNode('span', {pending:'Pending', confirmed:'Confirmed', corrected:'Corrected'}[status], 'queue-tag ' + status));
+    tr.append(info, original, finalized);
+    return tr;
+  });
+  if (!tableRows.length) {
+    const row = document.createElement('tr');
+    const cell = textNode('td', 'No messages match these filters.', 'muted');
+    cell.colSpan = 3;
+    row.append(cell);
+    tableRows.push(row);
+  }
+  byId('batch-rows').replaceChildren(...tableRows);
+}
+
+function drawReview(feedback = '') {
+  const item = activeReview();
+  byId('review-active').hidden = !item;
+  byId('review-empty').hidden = Boolean(item);
+  showError('review-error', '');
+  if (!item) return;
+  byId('review-message').textContent = item.message;
+  byId('original-route').textContent = routes[item.result.intent].queue + ' · ' + formatScore(item.result.score);
+  byId('original-reason').textContent = explanations[item.result.reason];
+  byId('original-evidence').textContent = item.result.evidence.map(({ word }) => word).join(', ') || 'No strong queue evidence';
+  finalRoute.value = item.review?.finalRoute ?? '';
+  reviewNote.value = item.review?.note ?? '';
+  byId('clear-decision').hidden = !item.review;
+  byId('next-review').disabled = nextReviewKey(results, item.key) === null;
+  byId('review-feedback').textContent = feedback;
+}
+
+function selectReview(key, focus = false) {
+  activeReviewKey = key;
+  drawQueue();
+  drawReview();
+  if (focus) finalRoute.focus();
+}
+
+function replaceBatch(rows) {
+  if (unsavedReviews && !window.confirm('Replace this batch and discard the unsaved human decisions?')) return;
+  results = rows;
+  unsavedReviews = false;
+  search.value = '';
+  filter.value = 'all';
+  byId('batch-results').hidden = false;
+  byId('batch-import').open = false;
+  const priority = results.find((row) => !row.review && row.result.intent === 'review');
+  selectReview(priority?.key ?? results.find((row) => !row.review)?.key ?? results[0]?.key);
+}
+
+function updateDecision(updated, feedback) {
+  results = results.map((row) => row.key === updated.key ? updated : row);
+  unsavedReviews = true;
+  drawQueue();
+  drawReview(feedback);
+}
+
+async function routeBatch(event, sample = null) {
   event?.preventDefault();
+  const request = ++loadSequence;
   showError('batch-error', '');
-  byId('batch-results').hidden = true;
-  results = [];
   try {
-    const selected = file.files[0];
+    const selected = sample === null ? file.files[0] : null;
     if (selected?.size > 1024 * 1024) throw new Error('Use a CSV no larger than 1 MiB.');
-    const input = selected ? await selected.text() : batchInput.value;
-    results = parseCsv(input).map((entry) => ({ ...entry, result: classify(entry.message, model) }));
-    const reviewed = results.filter(({ result }) => result.intent === 'review').length;
-    byId('batch-count').textContent = results.length + ' messages · ' + (results.length - reviewed) + ' routed · ' + reviewed + ' need review';
-    byId('batch-rows').replaceChildren(...results.map(({ id, message, result }) => {
-      const row = document.createElement('tr');
-      row.append(textNode('td', id), textNode('td', message, 'message-cell'),
-        textNode('td', routes[result.intent].queue, result.intent === 'review' ? 'route-review' : ''), textNode('td', formatScore(result.score)));
-      return row;
-    }));
-    byId('batch-results').hidden = false;
+    const input = sample ?? (selected ? await selected.text() : batchInput.value);
+    if (request !== loadSequence) return;
+    replaceBatch(buildReviewQueue(parseCsv(input), model));
   } catch (error) {
-    showError('batch-error', error.message);
+    if (request === loadSequence) showError('batch-error', error.message);
+  }
+}
+
+async function restoreWorkspace() {
+  const selected = workspaceFile.files[0];
+  if (!selected) return;
+  const request = ++loadSequence;
+  workspaceFile.value = '';
+  showError('batch-error', '');
+  try {
+    if (selected.size > 8 * 1024 * 1024) throw new Error('Use a JSON workspace no larger than 8 MiB.');
+    const raw = await selected.text();
+    if (request !== loadSequence) return;
+    replaceBatch(openWorkspace(raw, model, modelId));
+  } catch (error) {
+    if (request === loadSequence) showError('batch-error', error.message);
   }
 }
 
@@ -156,10 +258,47 @@ for (const [label, value] of quick) {
 }
 messageInput.addEventListener('input', () => { byId('message-count').textContent = messageInput.value.length + ' / 1,500'; });
 byId('single-form').addEventListener('submit', (event) => { event.preventDefault(); routeSingle(); });
-byId('batch-form').addEventListener('submit', routeBatch);
-byId('use-sample').addEventListener('click', () => { file.value = ''; batchInput.value = sampleCsv; void routeBatch(); });
+byId('batch-form').addEventListener('submit', (event) => { void routeBatch(event); });
+byId('use-sample').addEventListener('click', () => { void routeBatch(null, sampleCsv); });
+workspaceFile.addEventListener('change', () => { void restoreWorkspace(); });
+filter.addEventListener('change', drawQueue);
+search.addEventListener('input', drawQueue);
+for (const [key, route] of Object.entries(routes)) {
+  const option = textNode('option', route.queue);
+  option.value = key;
+  finalRoute.append(option);
+}
+byId('review-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const item = activeReview();
+  if (!item) return;
+  try {
+    const updated = saveReview(item, { finalRoute: finalRoute.value, note: reviewNote.value });
+    updateDecision(updated, 'Saved final queue: ' + routes[updated.review.finalRoute].queue + '.');
+  } catch (error) { showError('review-error', error.message); }
+});
+byId('clear-decision').addEventListener('click', () => {
+  const item = activeReview();
+  if (item) {
+    updateDecision(clearReview(item), 'Final queue cleared. This message is pending.');
+    finalRoute.focus();
+  }
+});
+byId('next-review').addEventListener('click', () => {
+  const next = nextReviewKey(results, activeReviewKey);
+  if (next !== null) selectReview(next, true);
+});
 byId('download-sample').addEventListener('click', () => download('roman-urdu-sample.csv', sampleCsv));
 byId('download-results').addEventListener('click', () => { if (results.length) download('routed-messages.csv', exportCsv(results)); });
+byId('download-workspace').addEventListener('click', () => {
+  if (!results.length) return;
+  download('router-review-workspace.json', serializeWorkspace(results, modelId), 'application/json');
+  unsavedReviews = false;
+});
+byId('download-labels').addEventListener('click', () => {
+  const labels = exportReviewedLabels(results, modelId);
+  if (labels) download('reviewed-support-labels.jsonl', labels, 'application/x-ndjson');
+});
 byId('message-count').textContent = messageInput.value.length + ' / 1,500';
 displayMetrics();
 routeSingle();

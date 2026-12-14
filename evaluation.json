@@ -1,5 +1,5 @@
 {
-  "provenance": "Handwritten synthetic customer-support messages",
+  "provenance": "Synthetic customer-support messages",
   "trainingRows": 120,
   "development": {
     "rows": 33,

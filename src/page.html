@@ -20,7 +20,7 @@
     </header>
     <nav class="switcher" aria-label="Router tools">
       <button data-view="single" type="button" aria-pressed="true">Single message</button>
-      <button data-view="batch" type="button" aria-pressed="false">Batch CSV</button>
+      <button data-view="batch" type="button" aria-pressed="false">Batch review</button>
       <button data-view="model" type="button" aria-pressed="false">Model evidence</button>
     </nav>
     <section id="single" class="view">
@@ -63,37 +63,77 @@
     </section>
     <section id="batch" class="view card section-card" hidden aria-labelledby="batch-title">
       <div class="section-head">
-        <div><h2 id="batch-title">Route a CSV</h2><p class="muted">Use a <code>message</code> column and an optional <code>id</code> column. Up to 500 messages.</p></div>
-        <button id="download-sample" class="secondary" type="button">Get example CSV</button>
+        <div><h2 id="batch-title">Review a support queue</h2><p class="muted">Run the model, review its suggestions, and record the final queues.</p></div>
+        <label class="secondary file-button" for="workspace-file">Open review workspace<input type="file" id="workspace-file" accept=".json,application/json"></label>
       </div>
-      <form id="batch-form">
-        <div class="batch-control">
-          <label for="csv-file">Choose CSV file</label>
-          <input type="file" id="csv-file" accept=".csv,text/csv,text/plain">
-        </div>
-        <details class="paste"><summary>Paste CSV instead</summary>
-          <label for="batch-input">CSV content</label>
-          <textarea id="batch-input" rows="6" placeholder="id,message"></textarea>
-        </details>
-        <div class="form-actions">
-          <button type="submit" class="primary">Route batch</button>
-          <button type="button" id="use-sample" class="secondary">Use demo messages</button>
-        </div>
-      </form>
+      <details id="batch-import" class="batch-import" open>
+        <summary>Import messages</summary>
+        <form id="batch-form">
+          <p class="muted small">Use a <code>message</code> column and an optional <code>id</code> column. Up to 500 messages.</p>
+          <div class="batch-control">
+            <label for="csv-file">Choose CSV file</label>
+            <input type="file" id="csv-file" accept=".csv,text/csv,text/plain">
+          </div>
+          <details class="paste"><summary>Paste CSV instead</summary>
+            <label for="batch-input">CSV content</label>
+            <textarea id="batch-input" rows="6" placeholder="id,message"></textarea>
+          </details>
+          <div class="form-actions">
+            <button type="submit" class="primary">Route batch</button>
+            <button type="button" id="use-sample" class="secondary">Use demo messages</button>
+            <button id="download-sample" class="secondary" type="button">Get example CSV</button>
+          </div>
+        </form>
+      </details>
       <div class="error" id="batch-error" role="alert" hidden></div>
       <div id="batch-results" hidden>
-        <div class="section-head batches">
-          <p id="batch-count" role="status"></p>
-          <button id="download-results" class="secondary" type="button">Download routed CSV</button>
+        <div id="batch-stats" class="stats queue-stats"></div>
+        <div class="review-workspace">
+          <div class="queue-side">
+            <div class="queue-tools">
+              <div><label for="review-filter">Show</label><select id="review-filter"><option value="all">All messages</option><option value="model_review">Model requested review</option><option value="pending">Pending human review</option><option value="confirmed">Confirmed</option><option value="corrected">Corrected</option></select></div>
+              <div><label for="queue-search">Find</label><input type="search" id="queue-search" placeholder="ID or message text"></div>
+            </div>
+            <p id="batch-count" class="small muted" role="status"></p>
+            <div class="table-wrap" tabindex="0" aria-label="Batch routing results">
+              <table class="queue-table"><thead><tr><th scope="col">Message</th><th scope="col">Model route</th><th scope="col">Final queue</th></tr></thead><tbody id="batch-rows"></tbody></table>
+            </div>
+          </div>
+          <section id="supervisor" aria-labelledby="supervisor-title">
+            <h3 id="supervisor-title">Supervisor decision</h3>
+            <p class="muted small" id="review-empty">Select a row to review it.</p>
+            <div id="review-active" hidden>
+              <p id="review-message" class="review-message" dir="auto"></p>
+              <dl class="review-facts"><div><dt>Model queue</dt><dd id="original-route"></dd></div><div><dt>Reason</dt><dd id="original-reason"></dd></div><div><dt>Match evidence</dt><dd id="original-evidence"></dd></div></dl>
+              <form id="review-form">
+                <label for="final-route">Final queue</label>
+                <select id="final-route" required><option value="">Choose a queue</option></select>
+                <label for="review-note">Review note <span class="muted small" id="note-required">(required for corrections)</span></label>
+                <textarea id="review-note" rows="3" maxlength="400"></textarea>
+                <div class="form-actions">
+                  <button type="submit" class="primary">Save decision</button>
+                  <button type="button" id="clear-decision" class="secondary" hidden>Clear decision</button>
+                </div>
+                <div class="error" id="review-error" role="alert" hidden></div>
+              </form>
+              <p id="review-feedback" class="small" role="status"></p>
+              <button type="button" id="next-review" class="secondary">Next pending</button>
+            </div>
+          </section>
         </div>
-        <div class="table-wrap" tabindex="0" aria-label="Batch routing results">
-          <table><thead><tr><th scope="col">ID</th><th scope="col">Message</th><th scope="col">Route</th><th scope="col">Match</th></tr></thead><tbody id="batch-rows"></tbody></table>
+        <div class="section-head batches">
+          <p class="muted small">Workspace files contain the original messages and review notes. Keep them with your support data.</p>
+          <div class="form-actions">
+            <button id="download-workspace" class="secondary" type="button">Save workspace</button>
+            <button id="download-results" class="secondary" type="button">Download audit CSV</button>
+            <button id="download-labels" class="secondary" type="button" disabled>Download reviewed labels</button>
+          </div>
         </div>
       </div>
     </section>
     <section id="model" class="view card section-card" hidden aria-labelledby="metrics-title">
       <div class="section-head"><div><h2 id="metrics-title">Model evidence</h2>
-        <p class="muted">Measured on a separate, handwritten synthetic set. These are not production results.</p></div></div>
+        <p class="muted">Measured on a separate synthetic set. These are not production results.</p></div></div>
       <div id="stats" class="stats"></div>
       <h3>Held-out outcomes</h3>
       <div class="table-wrap" tabindex="0" aria-label="Held-out confusion matrix">
@@ -103,7 +143,7 @@
       <ul id="rules" class="rules"></ul>
       <p class="muted small">The embedded model compares weighted word and character patterns. Human handoff is a positive route to live support. Manual review is a decision to abstain.</p>
     </section>
-    <footer>Inputs stay in this browser session. This page makes no network requests.</footer>
+    <footer>Messages stay in this browser session unless you export a file. This page makes no network requests.</footer>
   </main>
   <script>/* BUNDLE */</script>
 </body>

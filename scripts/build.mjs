@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { train, evaluate, tokens } from '../src/model.mjs';
 
@@ -43,17 +44,18 @@ model.thresholds = { similarity: chosen.similarity, margin: chosen.margin };
 const developmentResult = evaluate(development, model);
 const holdoutResult = evaluate(holdout, model);
 const measurement = {
-  provenance: 'Handwritten synthetic customer-support messages',
+  provenance: 'Synthetic customer-support messages',
   trainingRows: training.length, development: developmentResult, holdout: holdoutResult,
   reviewPolicy: { ...model.thresholds, costs, developmentCost: chosen.cost },
 };
-const modelBundle = JSON.stringify({ model, measurement }).replaceAll('<', '\\u003c');
-const [template, css, classifier, codec, app] = await Promise.all([
-  read('src/page.html'), read('src/theme.css'), read('src/model.mjs'), read('src/csv.mjs'), read('src/app.mjs'),
+const modelId = createHash('sha256').update(JSON.stringify(model)).digest('hex');
+const modelBundle = JSON.stringify({ model, modelId, measurement }).replaceAll('<', '\\u003c');
+const [template, css, classifier, reviews, codec, app] = await Promise.all([
+  read('src/page.html'), read('src/theme.css'), read('src/model.mjs'), read('src/review.mjs'), read('src/csv.mjs'), read('src/app.mjs'),
 ]);
 const html = template
   .replace('/* STYLE */', () => css.trim())
-  .replace('/* BUNDLE */', () => 'const embedded = ' + modelBundle + ';\n\n' + plainModule(classifier) + '\n\n' + plainModule(codec) + '\n\n' + app.trim());
+  .replace('/* BUNDLE */', () => 'const embedded = ' + modelBundle + ';\n\n' + plainModule(classifier) + '\n\n' + plainModule(reviews) + '\n\n' + plainModule(codec) + '\n\n' + app.trim());
 await writeFile(path('index.html'), html);
 await writeFile(path('evaluation.json'), JSON.stringify(measurement, null, 2) + '\n');
 console.log(JSON.stringify({

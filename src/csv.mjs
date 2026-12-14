@@ -1,4 +1,5 @@
 import { routes } from './model.mjs';
+import { reviewStatus } from './review.mjs';
 
 const MAX_ROWS = 500;
 const MAX_BYTES = 1024 * 1024;
@@ -56,11 +57,16 @@ function spreadsheetCell(value) {
 }
 
 export function exportCsv(rows) {
-  const header = ['id', 'message', 'route', 'queue', 'reason', 'best_match', 'match_score', 'score_gap'];
-  const results = rows.map(({ id, message, result }) => [
-    id, message, result.intent, routes[result.intent].queue, result.reason,
-    result.suggestedIntent ?? (result.intent === 'review' ? '' : result.intent),
-    result.score.toFixed(4), result.margin.toFixed(4),
-  ]);
+  const header = ['id', 'message', 'route', 'queue', 'reason', 'best_match', 'match_score', 'score_gap',
+    'review_status', 'final_route', 'final_queue', 'review_note', 'reviewed_at'];
+  const results = rows.map((row) => {
+    const { id, message, result, review } = row;
+    return [
+      id, message, result.intent, routes[result.intent].queue, result.reason,
+      result.suggestedIntent ?? (result.intent === 'review' ? '' : result.intent),
+      result.score.toFixed(4), result.margin.toFixed(4), reviewStatus(row),
+      review?.finalRoute ?? '', review ? routes[review.finalRoute].queue : '', review?.note ?? '', review?.reviewedAt ?? '',
+    ];
+  });
   return [header, ...results].map((cells) => cells.map(spreadsheetCell).join(',')).join('\r\n') + '\r\n';
 }
