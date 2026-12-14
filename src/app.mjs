@@ -38,6 +38,11 @@ let results = [];
 let activeReviewKey = null;
 let unsavedReviews = false;
 let loadSequence = 0;
+let previousDecision = null;
+
+function nextPending() {
+  return nextReviewKey(results, activeReviewKey, filter.value, search.value);
+}
 
 function setView(view) {
   for (const pane of document.querySelectorAll('.view')) pane.hidden = pane.id !== view;
@@ -94,6 +99,13 @@ function activeReview() {
 function drawQueue() {
   const summary = queueSummary(results);
   const visible = filterReviewQueue(results, filter.value, search.value);
+  const pending = visible.filter(row => !row.review).length;
+  const active = activeReview();
+  byId('review-position').textContent = (active ? active.id + ' · Row ' + active.key + ' · ' : '') +
+    pending + ' pending in this view' + (active && !visible.includes(active) ? ' · Selected row outside filter' : '');
+  byId('undo-review').hidden = !previousDecision;
+  if (previousDecision) byId('undo-review').textContent = 'Undo change to row ' + previousDecision.key;
+  byId('next-review').disabled = nextPending() === null;
   byId('batch-stats').replaceChildren(...[
     [summary.total, 'Messages'], [summary.modelAbstained, 'Model abstentions'],
     [summary.reviewed, 'Human-reviewed'], [summary.corrected, 'Queue changes'],
@@ -144,20 +156,20 @@ function drawReview(feedback = '') {
   finalRoute.value = item.review?.finalRoute ?? '';
   reviewNote.value = item.review?.note ?? '';
   byId('clear-decision').hidden = !item.review;
-  byId('next-review').disabled = nextReviewKey(results, item.key) === null;
   byId('review-feedback').textContent = feedback;
 }
 
-function selectReview(key, focus = false) {
+function selectReview(key, focus = false, feedback = '') {
   activeReviewKey = key;
   drawQueue();
-  drawReview();
+  drawReview(feedback);
   if (focus) finalRoute.focus();
 }
 
 function replaceBatch(rows) {
   if (unsavedReviews && !window.confirm('Replace this batch and discard the unsaved human decisions?')) return;
   results = rows;
+  previousDecision = null;
   unsavedReviews = false;
   search.value = '';
   filter.value = 'all';
@@ -167,9 +179,19 @@ function replaceBatch(rows) {
   selectReview(priority?.key ?? results.find((row) => !row.review)?.key ?? results[0]?.key);
 }
 
-function updateDecision(updated, feedback) {
+function updateDecision(updated, feedback, advance = false) {
+  previousDecision = activeReview();
   results = results.map((row) => row.key === updated.key ? updated : row);
   unsavedReviews = true;
+  if (advance) {
+    const next = nextPending();
+    if (next !== null) {
+      selectReview(next, true, feedback);
+      byId('batch-rows').querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', container: 'nearest' });
+      return;
+    }
+    feedback += ' No pending messages remain in this view.';
+  }
   drawQueue();
   drawReview(feedback);
 }
@@ -261,8 +283,13 @@ byId('single-form').addEventListener('submit', (event) => { event.preventDefault
 byId('batch-form').addEventListener('submit', (event) => { void routeBatch(event); });
 byId('use-sample').addEventListener('click', () => { void routeBatch(null, sampleCsv); });
 workspaceFile.addEventListener('change', () => { void restoreWorkspace(); });
-filter.addEventListener('change', drawQueue);
-search.addEventListener('input', drawQueue);
+function refreshSelection() {
+  const visible = filterReviewQueue(results, filter.value, search.value);
+  if (visible.some(row => row.key === activeReviewKey)) drawQueue();
+  else selectReview(visible[0]?.key ?? null);
+}
+filter.addEventListener('change', refreshSelection);
+search.addEventListener('input', refreshSelection);
 for (const [key, route] of Object.entries(routes)) {
   const option = textNode('option', route.queue);
   option.value = key;
@@ -274,7 +301,8 @@ byId('review-form').addEventListener('submit', (event) => {
   if (!item) return;
   try {
     const updated = saveReview(item, { finalRoute: finalRoute.value, note: reviewNote.value });
-    updateDecision(updated, 'Saved final queue: ' + routes[updated.review.finalRoute].queue + '.');
+    updateDecision(updated, 'Saved row ' + item.key + ' to ' + routes[updated.review.finalRoute].queue + '.',
+      event.submitter === byId('save-next'));
   } catch (error) { showError('review-error', error.message); }
 });
 byId('clear-decision').addEventListener('click', () => {
@@ -284,8 +312,20 @@ byId('clear-decision').addEventListener('click', () => {
     finalRoute.focus();
   }
 });
+byId('undo-review').addEventListener('click', () => {
+  if (!previousDecision) return;
+  const restored = previousDecision;
+  previousDecision = null;
+  results = results.map(row => row.key === restored.key ? restored : row);
+  unsavedReviews = true;
+  if (!filterReviewQueue([restored], filter.value, search.value).length) {
+    filter.value = 'all';
+    search.value = '';
+  }
+  selectReview(restored.key, true, 'Restored row ' + restored.key + '.');
+});
 byId('next-review').addEventListener('click', () => {
-  const next = nextReviewKey(results, activeReviewKey);
+  const next = nextPending();
   if (next !== null) selectReview(next, true);
 });
 byId('download-sample').addEventListener('click', () => download('roman-urdu-sample.csv', sampleCsv));

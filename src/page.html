@@ -101,6 +101,8 @@
           </div>
           <section id="supervisor" aria-labelledby="supervisor-title">
             <h3 id="supervisor-title">Supervisor decision</h3>
+            <p class="small muted" id="review-position"></p>
+            <button type="button" id="undo-review" class="secondary" hidden>Undo last decision</button>
             <p class="muted small" id="review-empty">Select a row to review it.</p>
             <div id="review-active" hidden>
               <p id="review-message" class="review-message" dir="auto"></p>
@@ -112,6 +114,7 @@
                 <textarea id="review-note" rows="3" maxlength="400"></textarea>
                 <div class="form-actions">
                   <button type="submit" class="primary">Save decision</button>
+                  <button type="submit" class="secondary" id="save-next">Save &amp; next</button>
                   <button type="button" id="clear-decision" class="secondary" hidden>Clear decision</button>
                 </div>
                 <div class="error" id="review-error" role="alert" hidden></div>

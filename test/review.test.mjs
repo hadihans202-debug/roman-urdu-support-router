@@ -22,6 +22,18 @@ const reviewedAt = '2026-12-14T12:00:00.000Z';
 const modelId = 'router-test-model';
 const create = () => buildReviewQueue(input, model);
 
+test('next pending respects search and status even when the saved row leaves the view', () => {
+  const rows = create();
+  assert.equal(nextReviewKey(rows, 2, 'pending', ' SAME '), 1);
+  assert.equal(nextReviewKey(rows, 1, 'model_review', 'thanks'), 2);
+  assert.equal(nextReviewKey(rows, 1, 'model_review', 'password'), null);
+  rows[1] = saveReview(rows[1], { finalRoute: 'review', note: '', reviewedAt });
+  assert.equal(nextReviewKey(rows, 2, 'pending'), 3);
+  assert.equal(nextReviewKey(rows, 2, 'pending', 'same'), 1);
+  assert.equal(nextReviewKey(rows, 2, 'model_review'), null);
+  assert.equal(nextReviewKey(rows, 1, 'confirmed'), null);
+});
+
 test('human corrections require reasons and do not change immutable model evidence', () => {
   const [original] = create();
   assert.equal(original.result.intent, 'billing_refund');

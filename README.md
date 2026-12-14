@@ -6,7 +6,15 @@ A local triage tool for Roman Urdu and English customer support messages. It ass
 
 **[Download the standalone HTML](https://github.com/hadihans202-debug/roman-urdu-support-router/releases/latest/download/Roman-Urdu-Support-Router.html)** and open it in Chrome, Edge, or Firefox. The same file lives at [index.html](index.html) in this repository. You can disconnect from the internet before opening it. The classifier, interface, examples, and evaluation are inside that one file. No server, runtime installation, account, or API key is required.
 
-- In **Single message**, enter a support message or select one of the examples. The result shows the destination queue, the leading text evidence, and match scores across all five queues.
+### Try a review in one minute
+
+1. In **Single message**, choose **Refund**, then **Mixed request**. Compare the billing result with the request for manual review.
+2. Open **Batch review** and select **Use demo messages**. Set **Show** to **Model requested review**. The selected message mentions both a late parcel and a login problem.
+3. Choose **Delivery support**, enter “Handle the late parcel first” as the review note, then select **Save & next**. The next pending message in this view opens. **Undo change to row 6** restores the original decision and returns to that message.
+
+### Bring your own messages
+
+- In **Single message**, enter a support message. The result shows the destination queue, the leading text evidence, and match scores across all five queues.
 - In **Batch review**, choose a UTF-8 CSV with `message` and optional `id` columns, paste the content, or use the demo messages. The tool supports up to 500 rows per run.
 - In **Model evidence**, inspect the held-out confusion matrix and threshold rules.
 
@@ -19,6 +27,8 @@ The page reads the selected file into browser memory without making network requ
 1. Load a batch and use **Model requested review** to focus on low-confidence, mixed, or unsupported messages. Use **Pending human review** to work through the entire queue. Search by message or ID to locate a case quickly.
 2. Select a row. The original queue, model rationale, and matching words remain visible in the review panel. Choose a final queue and save it. A change from the model output requires a note. Use **Manual triage** as the final queue when no trained queue fits.
 3. Filter **Corrected** to see route changes. The dashboard counts initial model abstentions separately from completed human reviews and changed queues.
+
+**Save decision** keeps the current message open. **Save & next** and **Next pending** respect both the filter and search text, wrapping to the first pending match when needed. The panel shows the pending count for this view. **Undo** restores the latest save or clear, including the previous note and timestamp. It works once and resets when you load another batch or reopen a workspace.
 
 ![Supervisor review with the original route and saved human decision](review-preview.png)
 

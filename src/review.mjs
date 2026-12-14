@@ -65,10 +65,10 @@ export function filterReviewQueue(rows, filter = 'all', query = '') {
   });
 }
 
-export function nextReviewKey(rows, key) {
+export function nextReviewKey(rows, key, filter = 'all', query = '') {
   const index = rows.findIndex((row) => row.key === key);
   const candidates = [...rows.slice(index + 1), ...rows.slice(0, Math.max(index, 0))];
-  return candidates.find((row) => !row.review)?.key ?? null;
+  return filterReviewQueue(candidates, filter, query).find((row) => !row.review)?.key ?? null;
 }
 
 export function serializeWorkspace(rows, modelId) {
